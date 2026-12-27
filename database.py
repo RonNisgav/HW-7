@@ -32,12 +32,24 @@ class Database:
         self.conn.commit()
         return True
 
+    def update_customer(self, phone, first_name, last_name, age):
+        customer = self.get_customer(phone)
+
+        if customer is None:
+            return False
+
+        self.cursor.execute(
+            "UPDATE Contacts SET first_name = ?, last_name = ?, age = ? WHERE id = ?",
+            (first_name, last_name, age, customer[0])
+        )
+        self.conn.commit()
+        return True
+
 if __name__ == "__main__":
     db = Database()
 
-    print(db.add_customer("Test", "Customer", "0000000000", 25))
-    print(db.add_customer("Test", "Customer", "0000000001"))
-    print(db.add_customer("Test", "Customer", "0000000000", 25))
+    print(db.get_customer("0000000000"))
+
+    print(db.update_customer("0000000000", "John", "Smith", 30))
 
     print(db.get_customer("0000000000"))
-    print(db.get_customer("0000000001"))
