@@ -21,18 +21,23 @@ class Database:
 
         return result
 
+    def add_customer(self, first_name, last_name, phone, age=None):
+        if self.check_customer(phone):
+            return False
+
+        self.cursor.execute(
+            "INSERT INTO Contacts (first_name, last_name, phone, age) VALUES (?, ?, ?, ?)",
+            (first_name, last_name, phone, age)
+        )
+        self.conn.commit()
+        return True
+
 if __name__ == "__main__":
     db = Database()
 
-    phone = input("Enter phone number: ")
+    print(db.add_customer("Test", "Customer", "0000000000", 25))
+    print(db.add_customer("Test", "Customer", "0000000001"))
+    print(db.add_customer("Test", "Customer", "0000000000", 25))
 
-    customer = db.get_customer(phone)
-
-    if customer is None:
-        print("Customer not found")
-    else:
-        print("ID:", customer[0])
-        print("First name:", customer[1])
-        print("Last name:", customer[2])
-        print("Phone:", customer[3])
-        print("Age:", customer[4])
+    print(db.get_customer("0000000000"))
+    print(db.get_customer("0000000001"))
