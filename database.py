@@ -15,8 +15,24 @@ class Database:
         else:
             return True
 
+    def get_customer(self, phone):
+        self.cursor.execute("SELECT * FROM Contacts WHERE phone = ? ORDER BY id", (phone,))
+        result = self.cursor.fetchone()
+
+        return result
 
 if __name__ == "__main__":
     db = Database()
 
-    print(db.check_customer("0000000000"))
+    phone = input("Enter phone number: ")
+
+    customer = db.get_customer(phone)
+
+    if customer is None:
+        print("Customer not found")
+    else:
+        print("ID:", customer[0])
+        print("First name:", customer[1])
+        print("Last name:", customer[2])
+        print("Phone:", customer[3])
+        print("Age:", customer[4])
